@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-01-19T00:04:07.113016",
+  "units": [
+    {
+      "name": "GOLD",
+      "tilt": 0.29712312366993765,
+      "temp": 37.0,
+      "score": 3989.0580051422357,
+      "status": "LEARNING via CHAOS",
+      "quantum_state": "LOGIC"
+    },
+    {
+      "name": "SILVER",
+      "tilt": -0.52626992177801,
+      "temp": 37.0,
+      "score": 3669.074316472551,
+      "status": "LEARNING via LOGIC",
+      "quantum_state": "CHAOS"
+    },
+    {
+      "name": "RED",
+      "tilt": -0.6075636099955257,
+      "temp": 37.0,
+      "score": 3370.8226688958584,
+      "status": "LEARNING via CHAOS",
+      "quantum_state": "LOGIC"
+    },
+    {
+      "name": "BLUE",
+      "tilt": 0.25305991105985715,
+      "temp": 37.0,
+      "score": 4076.5217713190796,
+      "status": "LEARNING via LOGIC",
+      "quantum_state": "LOGIC"
+    },
+    {
+      "name": "GREEN",
+      "tilt": -0.5321562219068277,
+      "temp": 37.0,
+      "score": 3691.971170135411,
+      "status": "LEARNING via LOGIC",
+      "quantum_state": "CHAOS"
+    }
+  ],
+  "cycle_count": 5884,
+  "physics_timer": 588.4000000000652
+}
