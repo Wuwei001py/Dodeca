@@ -57,9 +57,19 @@ class QuantumRouter(nn.Module):
         # Compress input to quantum dim
         x_reduced = torch.mean(x, dim=1, keepdim=True).repeat(1, NUM_QUBITS)
         # Quantum Pass
-        q_out = self.q_layer(x_reduced) # Result is typically scalar expectation
+        q_out = self.q_layer(x_reduced) 
+        
+        # Handle quantum output shape: EstimatorQNN may return various shapes
+        # We need to reduce to (batch, 1) for the adapter (nn.Linear(1, num_nodes))
+        q_out_flat = q_out.reshape(q_out.shape[0], -1)  # [batch, N]
+        q_out_scalar = q_out_flat.mean(dim=-1, keepdim=True)  # [batch, 1]
+        
+        # Ensure correct shape for adapter
+        if q_out_scalar.shape[-1] != 1:
+            q_out_scalar = q_out_scalar.mean(dim=-1, keepdim=True)
+        
         # Route
-        routing_weights = self.softmax(self.adapter(q_out))
+        routing_weights = self.softmax(self.adapter(q_out_scalar))
         return routing_weights
 
 # --- 2. THE NANO-MODEL (THE FUNCTIONAL NODE) ---

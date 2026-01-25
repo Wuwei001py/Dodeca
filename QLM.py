@@ -59,7 +59,12 @@ class QuantumRootLayer(nn.Module):
     def forward(self, x):
         # x shape: [Batch, N_QUBITS]
         # Pass data through the Quantum Circuit
-        return self.quantum_layer(x)
+        q_out = self.quantum_layer(x)
+        
+        # Handle quantum output shape: EstimatorQNN may return various shapes
+        # Return flattened output to avoid shape issues in downstream layers
+        q_out_flat = q_out.reshape(q_out.shape[0], -1)  # [batch, N]
+        return q_out_flat
 
 # --- THE HYBRID MODEL ---
 class HybridQFLM(nn.Module):

@@ -1,4 +1,16 @@
-#!/usr/bin/env python3
+pkill -f chatbox_server; sleep 2; python /workspaces/Dodeca/chatbox_server.pypkill -f chatbox_server
+python /workspaces/Dodeca/chatbox_server_v2.pypkill -f chatbox_server
+python /workspaces/Dodeca/chatbox_server_v2.pypkill -f chatbox_server
+python /workspaces/Dodeca/chatbox_server_v2.pypkill -f chatbox_server_v2
+pkill -f "python.*chatbox"
+sleep 2
+python /workspaces/Dodeca/chatbox_server_v2.pypkill -f chatbox_server_v2
+pkill -f "python.*chatbox"
+sleep 2
+python /workspaces/Dodeca/chatbox_server_v2.pycp /workspaces/Dodeca/chatbox_server_v2.py /workspaces/Dodeca/chatbox_server.py
+pkill -f chatbox_server
+sleep 2
+python /workspaces/Dod
 """
 QUANTUM BRAIN ↔ QLM COMMUNICATION SYSTEM
 Enables bidirectional communication and data exchange between systems

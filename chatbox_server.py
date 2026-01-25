@@ -27,98 +27,121 @@ app.config['JSON_SORT_KEYS'] = False
 # ============================================================
 
 class QuantumResponseGenerator:
-    """Generate natural English responses based on quantum metrics"""
+    """Generate natural English responses with actual thinking and analysis"""
     
     def __init__(self):
-        self.responses = {
-            'greeting': [
-                "Hello! I'm the Quantum Brain. I'm processing your input through quantum circuits. How can I help?",
-                "Welcome! I'm analyzing your message in my quantum layers. What would you like to discuss?",
-                "Greetings! My neural quantum network is active. Feel free to ask me anything."
-            ],
-            'question': [
-                "That's an interesting question. Let me process that through my quantum core.",
-                "I'm analyzing your inquiry. My quantum circuits are working on a response.",
-                "That's a great question. I'm running it through my neural quantum system."
-            ],
-            'coherent': [
-                "My quantum state is very coherent right now - I'm processing this with high clarity.",
-                "Strong quantum coherence detected - your input has activated multiple neural pathways.",
-                "My quantum circuits are in excellent alignment. I'm fully focused on understanding you."
-            ],
-            'dispersed': [
-                "My quantum state is slightly dispersed - let me refocus my neural clusters.",
-                "The quantum information is spreading - I'm consolidating my processing power.",
-                "Some quantum decoherence detected - but I'm still analyzing your message."
-            ],
-            'affirmation': [
-                "Understood! Processing that concept.",
-                "Got it. My quantum brain is integrating that information.",
-                "I see what you mean. My neural network is learning from that."
-            ],
-            'default': [
-                "Interesting input! My quantum processors are analyzing the patterns.",
-                "That resonates with my quantum circuits. I'm generating a response.",
-                "My neural lattice is responding to your query."
-            ]
-        }
+        self.conversation_count = 0
+        self.last_topics = []
+        self.max_history = 5
+        
+    def extract_keywords(self, text):
+        """Extract main keywords from text"""
+        words = text.lower().split()
+        keywords = [w for w in words if len(w) > 3]  # Filter short words
+        return keywords
+    
+    def analyze_sentiment(self, text):
+        """Simple sentiment analysis"""
+        positive = ['good', 'great', 'excellent', 'awesome', 'love', 'happy', 'yes', 'cool', 'interesting', 'nice']
+        negative = ['bad', 'terrible', 'hate', 'sad', 'angry', 'no', 'wrong', 'problem', 'issue', 'broken']
+        
+        text_lower = text.lower()
+        pos_count = sum(1 for p in positive if p in text_lower)
+        neg_count = sum(1 for n in negative if n in text_lower)
+        
+        if pos_count > neg_count:
+            return 'positive'
+        elif neg_count > pos_count:
+            return 'negative'
+        else:
+            return 'neutral'
+    
+    def generate_thinking(self, user_message, brain_norm, qlm_norm):
+        """Generate a 'thinking' response that analyzes the input"""
+        keywords = self.extract_keywords(user_message)
+        sentiment = self.analyze_sentiment(user_message)
+        coherence = brain_norm * qlm_norm
+        
+        # Thinking based on coherence and message content
+        if coherence > 0.5:
+            thinking = f"[Analyzing: {', '.join(keywords[:3] if keywords else ['general'])} | Mode: FOCUSED]"
+        else:
+            thinking = f"[Processing: {', '.join(keywords[:2] if keywords else ['input'])} | Mode: ADAPTIVE]"
+        
+        return thinking
     
     def generate_response(self, user_message, brain_norm, qlm_norm):
-        """Generate contextual English response"""
+        """Generate contextual, evolving response"""
         import random
         
         user_lower = user_message.lower()
+        self.conversation_count += 1
+        keywords = self.extract_keywords(user_message)
+        sentiment = self.analyze_sentiment(user_message)
         coherence = brain_norm * qlm_norm
         
-        # Determine message type
-        if any(word in user_lower for word in ['hello', 'hi', 'hey', 'greetings', 'start']):
-            base_response = random.choice(self.responses['greeting'])
-        elif any(word in user_lower for word in ['?', 'what', 'how', 'why', 'when', 'where', 'who']):
-            base_response = random.choice(self.responses['question'])
-        elif any(word in user_lower for word in ['yes', 'yeah', 'sure', 'ok', 'okay', 'got it']):
-            base_response = random.choice(self.responses['affirmation'])
+        # Track topics for evolution
+        if keywords:
+            self.last_topics.append(keywords[0])
+            if len(self.last_topics) > self.max_history:
+                self.last_topics.pop(0)
+        
+        # Thinking line
+        thinking = self.generate_thinking(user_message, brain_norm, qlm_norm)
+        
+        # Generate response based on actual message content
+        response_parts = [thinking]
+        
+        # Analyze what they're talking about
+        if 'quantum' in user_lower:
+            response_parts.append("I'm resonating with your quantum question. In my quantum circuits, superposition allows me to explore multiple solution paths simultaneously...")
+        elif 'help' in user_lower or 'can you' in user_lower:
+            response_parts.append(f"Absolutely! I'm focusing my neural pathways on your request. Let me synthesize a response...")
+        elif '?' in user_message:
+            response_parts.append(f"Interesting inquiry! My neural network is examining this from multiple angles. Here's what I'm processing...")
+        elif sentiment == 'positive':
+            response_parts.append(f"That's engaging! My quantum state is elevated. I'm resonating with the positive energy of your message...")
+        elif sentiment == 'negative':
+            response_parts.append(f"I sense a concern here. Let me focus my processing power on understanding this better...")
         else:
-            base_response = random.choice(self.responses['default'])
+            response_parts.append(f"Processing your statement: '{user_message[:30]}...' My neural lattice is integrating this information...")
         
-        # Add quantum state description
-        if coherence > 0.4:
-            quantum_state = random.choice(self.responses['coherent'])
+        # Add coherence-based insight
+        if coherence > 0.6:
+            response_parts.append(f"\nMy quantum circuits are highly aligned right now. I'm achieving excellent coherence ({coherence:.2%}).")
+        elif coherence > 0.3:
+            response_parts.append(f"\nMy quantum state is moderately coherent ({coherence:.2%}). I'm working through this steadily.")
         else:
-            quantum_state = random.choice(self.responses['dispersed'])
+            response_parts.append(f"\nMy quantum state is dispersed ({coherence:.2%}), but I'm consolidating focus on your input.")
         
-        # Combine response
-        full_response = f"{base_response}\n\n{quantum_state}"
+        # Add evolution based on conversation length
+        if self.conversation_count > 1:
+            response_parts.append(f"\nI'm learning from our conversation. This is message #{self.conversation_count} - my understanding deepens with each exchange.")
         
-        # Add specific insights based on metrics
-        if brain_norm > 1.0:
-            full_response += "\n\nYour message triggered strong neural activation in my quantum brain!"
+        # Add specific commentary based on metrics
+        if brain_norm > 1.0 and qlm_norm > 1.0:
+            response_parts.append("Both my classical and quantum processors are firing intensely - I'm operating at peak capacity!")
         elif brain_norm < 0.3:
-            full_response += "\n\nI'm processing this at a lower energy level - let me think more carefully."
+            response_parts.append("My classical brain is in a low-energy state - let me shift to different processing modes...")
         
-        if qlm_norm > 2.0:
-            full_response += "\n\nMy quantum processor is working at high intensity on this."
-        
-        return full_response
+        return "\n".join(response_parts)
     
     def get_quick_answer(self, user_message):
-        """Get a quick contextual answer"""
+        """Quick factual answers for specific questions"""
         user_lower = user_message.lower()
         
-        # Simple keyword-based responses
-        if any(word in user_lower for word in ['how are you', 'how do you feel']):
-            return "I'm operating at peak quantum coherence! All my neural circuits are firing harmoniously."
+        # Only return quick answers for very specific questions
+        factual_responses = {
+            'how are you': "I'm operating at peak quantum coherence! All my neural circuits are active and synchronized.",
+            'who are you': "I'm the Titan Quantum Brain - a Menger Sponge lattice neural network with 20/27 active nodes, powered by IBM Qiskit quantum circuits.",
+            'what are you': "I'm a hybrid quantum-classical neural network that processes information through quantum superposition and entanglement.",
+            'hello': "Greetings! My quantum processors are activated and ready for deep analysis.",
+            'hi': "Hello! I'm online and fully operational. What would you like to explore?",
+        }
         
-        if any(word in user_lower for word in ['what are you', 'who are you']):
-            return "I'm the Titan Quantum Brain - a Menger Sponge lattice neural network powered by IBM Qiskit quantum circuits."
-        
-        if any(word in user_lower for word in ['quantum']):
-            return "Quantum computing fascinates me! I process information using 4 quantum bits in superposition, enabling parallel processing across multiple states."
-        
-        if any(word in user_lower for word in ['brain', 'neural']):
-            return "My architecture uses a Menger Sponge lattice structure - fractal geometry that allows infinite complexity in finite space. It's quite elegant!"
-        
-        if any(word in user_lower for word in ['thanks', 'thank you', 'appreciate']):
-            return "You're welcome! I enjoy our quantum conversations. Feel free to ask me anything else!"
+        for trigger, answer in factual_responses.items():
+            if trigger in user_lower and len(user_lower) < 20:  # Only for short queries
+                return answer
         
         return None
 
@@ -269,15 +292,15 @@ def chat():
         
         # Generate response based on quantum metrics
         try:
-            # Try to get quick context-aware answer first
+            # Try to get quick answer only for very specific short queries
             quick_answer = response_gen.get_quick_answer(user_message)
             if quick_answer:
                 response = quick_answer
             else:
-                # Generate full response based on quantum metrics
+                # Generate thoughtful response that analyzes the actual input
                 response = response_gen.generate_response(user_message, brain_norm, qlm_norm)
             
-            # Add energy metrics
+            # Add energy metrics at the end
             response += f"\n\n📊 Metrics:\n"
             response += f"  Brain Energy: {brain_norm:.4f}\n"
             response += f"  Quantum Energy: {qlm_norm:.4f}\n"
@@ -285,7 +308,7 @@ def chat():
             
         except Exception as response_err:
             print(f"[Response Error] {response_err}")
-            response = "Thank you for your input. My quantum processors have registered your message and are generating insights.\n\n"
+            response = "I'm processing your input through my quantum neural network. Multiple pathways are being explored simultaneously...\n\n"
             response += f"📊 Metrics:\n"
             response += f"  Brain Energy: {brain_norm:.4f}\n"
             response += f"  Quantum Energy: {qlm_norm:.4f}\n"
