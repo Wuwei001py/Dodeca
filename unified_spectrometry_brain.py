@@ -99,7 +99,10 @@ try:
             print("  ✓ Fusion layers initialized")
             
             # Component 6: Spectrum-to-Brain Adapter
-            self.spectrum_to_brain = nn.Linear(SPECTRAL_DIM, INPUT_DIM)
+            # FIXED: Use spec_feature_dim instead of SPECTRAL_DIM
+            # QuantumSpectrometryGenerator outputs features of size feature_dim (64),
+            # not SPECTRAL_DIM (8). The adapter needs to map from feature_dim to INPUT_DIM.
+            self.spectrum_to_brain = nn.Linear(spec_feature_dim, INPUT_DIM)
             self.brain_to_spectrum = nn.Linear(INPUT_DIM, SPECTRAL_DIM)
             print("  ✓ Spectrum-Brain adapters initialized")
             
@@ -153,12 +156,27 @@ try:
                 
             # Final output from brain if we have input
             if 'text' in outputs or 'spectrum' in outputs:
-                input_for_brain = outputs.get('fused', {}).get('features', 
-                          outputs.get('text', outputs.get('spectrum', {})))
-                if input_for_brain is not None:
-                    if isinstance(input_for_brain, dict):
-                        input_for_brain = input_for_brain.get('features', input_for_brain)
+                # Handle case where only text is provided (no spectrum)
+                if 'spectrum' not in outputs and 'text' in outputs:
+                    # Only text: use text encoded directly but reshape to match expected input
+                    text_encoded = outputs['text']['encoded']
+                    # If text is 512-dim and brain expects INPUT_DIM (8), adapt it
+                    if text_encoded.shape[-1] != INPUT_DIM:
+                        # Use text as direct brain input (converted to INPUT_DIM if needed)
+                        input_for_brain = text_encoded[:, :INPUT_DIM] if text_encoded.shape[-1] > INPUT_DIM else text_encoded
+                    else:
+                        input_for_brain = text_encoded
                     outputs['final_brain'] = self.brain(input_for_brain)
+                elif 'fused' in outputs:
+                    outputs['final_brain'] = self.brain(outputs['fused']['features'])
+                else:
+                    # Only spectrum or text+fusion
+                    input_for_brain = outputs.get('fused', {}).get('features', 
+                              outputs.get('spectrum', outputs.get('text', {})))
+                    if input_for_brain is not None:
+                        if isinstance(input_for_brain, dict):
+                            input_for_brain = input_for_brain.get('features', input_for_brain)
+                        outputs['final_brain'] = self.brain(input_for_brain)
                     
             return outputs
             
@@ -465,7 +483,10 @@ try:
             print("  ✓ Fusion layers initialized")
             
             # Component 6: Spectrum-to-Brain Adapter
-            self.spectrum_to_brain = nn.Linear(SPECTRAL_DIM, INPUT_DIM)
+            # FIXED: Use spec_feature_dim instead of SPECTRAL_DIM
+            # QuantumSpectrometryGenerator outputs features of size feature_dim (64),
+            # not SPECTRAL_DIM (8). The adapter needs to map from feature_dim to INPUT_DIM.
+            self.spectrum_to_brain = nn.Linear(spec_feature_dim, INPUT_DIM)
             self.brain_to_spectrum = nn.Linear(INPUT_DIM, SPECTRAL_DIM)
             print("  ✓ Spectrum-Brain adapters initialized")
             

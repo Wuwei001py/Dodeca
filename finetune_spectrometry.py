@@ -78,10 +78,28 @@ try:
             # Forward pass
             output = self.model(brain_input=input_data)
             
-            if isinstance(output, dict) and 'final_brain' in output:
-                pred = output['final_brain']
+            # Handle dictionary output
+            if isinstance(output, dict):
+                # The brain output is nested in 'brain' key -> 'features'
+                if 'brain' in output and isinstance(output['brain'], dict):
+                    pred = output['brain']['features']
+                # Or check for final_brain
+                elif 'final_brain' in output:
+                    pred = output['final_brain']
+                # Otherwise get the first tensor value
+                else:
+                    for val in output.values():
+                        if isinstance(val, torch.Tensor):
+                            pred = val
+                            break
+                    else:
+                        raise TypeError(f"Could not find tensor in output dict keys: {output.keys()}")
             else:
                 pred = output
+            
+            # Ensure pred is a tensor
+            if not isinstance(pred, torch.Tensor):
+                raise TypeError(f"Expected tensor prediction, got {type(pred)}")
             
             # Compute loss
             loss = self.loss_fn(pred, target_data)

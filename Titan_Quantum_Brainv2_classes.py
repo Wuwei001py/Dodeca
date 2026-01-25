@@ -390,7 +390,7 @@ class RotationalRoom(nn.Module):
         else:
             x = torch.atan2(-R[1, 2], R[1, 1])
             y = torch.atan2(-R[2, 0], sy)
-            z = 0
+            z = torch.tensor(0.0, device=R.device)
             
         return torch.stack([x, y, z])
         

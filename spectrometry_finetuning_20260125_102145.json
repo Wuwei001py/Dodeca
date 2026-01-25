@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-01-25T10:21:45.442430",
+  "model_type": "RotationalSpectrometryBrain",
+  "configuration": {
+    "num_epochs": 500,
+    "learning_rate": 1e-05,
+    "batches_per_epoch": 11,
+    "batch_size": 32,
+    "total_batches": 5500,
+    "num_floors": 3,
+    "rooms_per_floor": 8
+  },
+  "training_metrics": {
+    "initial_loss": 0.3085091710090637,
+    "final_loss": 0.2204185575246811,
+    "loss_reduction": 0.08809061348438263,
+    "loss_reduction_percent": 28.553645000652057,
+    "mean_loss": 0.2987684086425738,
+    "min_loss": 0.2078578770160675,
+    "max_loss": 0.4124287962913513,
+    "total_batches_trained": 5500
+  },
+  "model_info": {
+    "input_dim": 8,
+    "spectral_dim": 8,
+    "total_parameters": 1426455,
+    "trainable_parameters": 1421839
+  },
+  "flower_version": "1.25.0"
+}
