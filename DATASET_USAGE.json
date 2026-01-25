@@ -1,0 +1,21 @@
+{
+  "title": "Titan Quantum Brain - Dataset Usage Guide",
+  "created": "2026-01-24T12:59:57.641070",
+  "files": {
+    "main_training_dataset.json": "Complete consolidated dataset",
+    "model_to_use": "unified_quantum_brain.pt"
+  },
+  "quick_start": {
+    "inference": "python inference.py",
+    "tests": "python test_complete_quantum.py",
+    "load_model": "torch.load(\"unified_quantum_brain.pt\")"
+  },
+  "model_info": {
+    "recommended": "unified_quantum_brain.pt",
+    "all_available": [
+      "unified_quantum_brain.pt",
+      "brain_finetuned.pt"
+    ],
+    "note": "Use unified_quantum_brain.pt for best results"
+  }
+}

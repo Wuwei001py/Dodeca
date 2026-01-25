@@ -1,0 +1,12 @@
+import pandas as pd
+
+# Load the dataset
+df = pd.read_csv('titan_dataset.csv')
+
+print("--- DATASET SUMMARY ---")
+print(f"Total Rows (Samples): {len(df)}")
+print(f"Columns: {list(df.columns)}")
+print("\n--- MISSING DATA ---")
+print(df.isnull().sum())
+print("\n--- FIRST 5 ROWS ---")
+print(df.head())

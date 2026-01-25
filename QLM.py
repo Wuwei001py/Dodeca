@@ -83,6 +83,12 @@ class HybridQFLM(nn.Module):
         # This is where the actual "Thinking" happens on the simulator
         x_quantum = self.root(x_small)
         
+        # Reshape quantum output to proper dimensions
+        # EstimatorQNN outputs shape (batch, 1), we need (batch, N_QUBITS)
+        if x_quantum.shape[-1] == 1:
+            # Expand the scalar output across N_QUBITS dimensions
+            x_quantum = x_quantum.repeat(1, N_QUBITS)
+        
         # Up-sample back to language
         x_out = self.decoder(x_quantum)
         return x_out

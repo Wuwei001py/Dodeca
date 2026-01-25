@@ -1,0 +1,175 @@
+{
+  "timestamp": "2026-01-24T13:05:44.778779",
+  "system": "Quantum Brain \u2194 QLM Communication",
+  "status": "Successful",
+  "bridge_info": {
+    "brain_input_dim": 8,
+    "qlm_input_dim": 512,
+    "n_qubits": 4,
+    "adapters": {
+      "brain_to_qlm": "8 \u2192 512",
+      "qlm_to_brain": "512 \u2192 8"
+    }
+  },
+  "conversations": [
+    {
+      "test_name": "Neutral State",
+      "conversation": {
+        "total_exchanges": 2,
+        "conversation_steps": [
+          {
+            "turn": 1,
+            "speaker": "Brain",
+            "output_shape": "torch.Size([1, 8])",
+            "output_norm": 0.6235809922218323,
+            "message_shape": "torch.Size([1, 512])",
+            "message_norm": 1.390034794807434
+          },
+          {
+            "turn": 1.5,
+            "speaker": "QLM",
+            "output_shape": "torch.Size([1, 512])",
+            "output_norm": 10.206836700439453,
+            "response_shape": "torch.Size([1, 8])",
+            "response_norm": 0.2737182676792145
+          },
+          {
+            "turn": 2,
+            "speaker": "Brain (Understanding)",
+            "output_shape": "torch.Size([1, 8])",
+            "output_norm": 0.6075007319450378
+          },
+          {
+            "turn": 2,
+            "speaker": "Brain",
+            "output_shape": "torch.Size([1, 8])",
+            "output_norm": 0.6075007319450378,
+            "message_shape": "torch.Size([1, 512])",
+            "message_norm": 1.387148141860962
+          },
+          {
+            "turn": 2.5,
+            "speaker": "QLM",
+            "output_shape": "torch.Size([1, 512])",
+            "output_norm": 10.207709312438965,
+            "response_shape": "torch.Size([1, 8])",
+            "response_norm": 0.27371978759765625
+          },
+          {
+            "turn": 3,
+            "speaker": "Brain (Understanding)",
+            "output_shape": "torch.Size([1, 8])",
+            "output_norm": 0.6075006127357483
+          }
+        ],
+        "final_state_norm": 2.154313087463379
+      }
+    },
+    {
+      "test_name": "High-Energy State",
+      "conversation": {
+        "total_exchanges": 2,
+        "conversation_steps": [
+          {
+            "turn": 1,
+            "speaker": "Brain",
+            "output_shape": "torch.Size([1, 8])",
+            "output_norm": 0.6442829966545105,
+            "message_shape": "torch.Size([1, 512])",
+            "message_norm": 1.4241268634796143
+          },
+          {
+            "turn": 1.5,
+            "speaker": "QLM",
+            "output_shape": "torch.Size([1, 512])",
+            "output_norm": 10.206597328186035,
+            "response_shape": "torch.Size([1, 8])",
+            "response_norm": 0.27371785044670105
+          },
+          {
+            "turn": 2,
+            "speaker": "Brain (Understanding)",
+            "output_shape": "torch.Size([1, 8])",
+            "output_norm": 0.6075007915496826
+          },
+          {
+            "turn": 2,
+            "speaker": "Brain",
+            "output_shape": "torch.Size([1, 8])",
+            "output_norm": 0.6075007915496826,
+            "message_shape": "torch.Size([1, 512])",
+            "message_norm": 1.387148141860962
+          },
+          {
+            "turn": 2.5,
+            "speaker": "QLM",
+            "output_shape": "torch.Size([1, 512])",
+            "output_norm": 10.207709312438965,
+            "response_shape": "torch.Size([1, 8])",
+            "response_norm": 0.27371978759765625
+          },
+          {
+            "turn": 3,
+            "speaker": "Brain (Understanding)",
+            "output_shape": "torch.Size([1, 8])",
+            "output_norm": 0.6075006127357483
+          }
+        ],
+        "final_state_norm": 2.9266154766082764
+      }
+    },
+    {
+      "test_name": "Structured State",
+      "conversation": {
+        "total_exchanges": 2,
+        "conversation_steps": [
+          {
+            "turn": 1,
+            "speaker": "Brain",
+            "output_shape": "torch.Size([1, 8])",
+            "output_norm": 0.608123779296875,
+            "message_shape": "torch.Size([1, 512])",
+            "message_norm": 1.3863922357559204
+          },
+          {
+            "turn": 1.5,
+            "speaker": "QLM",
+            "output_shape": "torch.Size([1, 512])",
+            "output_norm": 10.207145690917969,
+            "response_shape": "torch.Size([1, 8])",
+            "response_norm": 0.27371880412101746
+          },
+          {
+            "turn": 2,
+            "speaker": "Brain (Understanding)",
+            "output_shape": "torch.Size([1, 8])",
+            "output_norm": 0.6075006723403931
+          },
+          {
+            "turn": 2,
+            "speaker": "Brain",
+            "output_shape": "torch.Size([1, 8])",
+            "output_norm": 0.6075006723403931,
+            "message_shape": "torch.Size([1, 512])",
+            "message_norm": 1.387148141860962
+          },
+          {
+            "turn": 2.5,
+            "speaker": "QLM",
+            "output_shape": "torch.Size([1, 512])",
+            "output_norm": 10.207709312438965,
+            "response_shape": "torch.Size([1, 8])",
+            "response_norm": 0.27371978759765625
+          },
+          {
+            "turn": 3,
+            "speaker": "Brain (Understanding)",
+            "output_shape": "torch.Size([1, 8])",
+            "output_norm": 0.6075006127357483
+          }
+        ],
+        "final_state_norm": 1.3967379331588745
+      }
+    }
+  ]
+}

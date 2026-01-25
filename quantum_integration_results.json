@@ -1,0 +1,65 @@
+{
+  "timestamp": "2026-01-24 12:43:02.897865",
+  "test_name": "Simplified Quantum Brain Integration",
+  "components": [
+    "TitanMengerBrain",
+    "SimpleTextEncoder"
+  ],
+  "text_pipeline_results": [
+    {
+      "text": "Quantum",
+      "input_shape": "torch.Size([1, 8])",
+      "output_shape": "torch.Size([1, 8])",
+      "output_norm": 0.3486187756061554,
+      "output_sample": [
+        0.05277027189731598,
+        -0.18109366297721863,
+        0.23253506422042847
+      ]
+    },
+    {
+      "text": "Brain",
+      "input_shape": "torch.Size([1, 8])",
+      "output_shape": "torch.Size([1, 8])",
+      "output_norm": 0.35018032789230347,
+      "output_sample": [
+        0.058646004647016525,
+        -0.18605908751487732,
+        0.23058438301086426
+      ]
+    },
+    {
+      "text": "Integration",
+      "input_shape": "torch.Size([1, 8])",
+      "output_shape": "torch.Size([1, 8])",
+      "output_norm": 0.35158297419548035,
+      "output_sample": [
+        0.057420339435338974,
+        -0.18397630751132965,
+        0.23421011865139008
+      ]
+    },
+    {
+      "text": "Test Success",
+      "input_shape": "torch.Size([1, 8])",
+      "output_shape": "torch.Size([1, 8])",
+      "output_norm": 0.33861789107322693,
+      "output_sample": [
+        0.045053280889987946,
+        -0.1701546460390091,
+        0.2272694706916809
+      ]
+    }
+  ],
+  "brain_statistics": {
+    "total_parameters": 22036,
+    "trainable_parameters": 22036,
+    "model_size_mb": 0.08,
+    "input_dimension": 8
+  },
+  "batch_test": {
+    "input_shape": "torch.Size([4, 8])",
+    "output_shape": "torch.Size([4, 8])",
+    "test_status": "PASS"
+  }
+}

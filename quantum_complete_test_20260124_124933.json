@@ -1,0 +1,49 @@
+{
+  "test_info": {
+    "timestamp": "2026-01-24T12:49:33.026069",
+    "test_name": "Complete Quantum Integration Test",
+    "components_tested": [
+      "TitanMengerBrain",
+      "QLM",
+      "FractalPacketDriver"
+    ]
+  },
+  "component_sizes": {
+    "quantum_brain_params": 22036,
+    "qlm_model_params": 4616,
+    "fractal_driver_params": 324,
+    "total_params": 26976,
+    "total_size_mb": 0.1
+  },
+  "pipeline_tests": [
+    {
+      "fractal_packet_shape": "torch.Size([1, 4])",
+      "qlm_output_shape": "torch.Size([1, 512])",
+      "brain_output_shape": "torch.Size([1, 8])",
+      "brain_output_norm": 0.5973345041275024,
+      "text": "Quantum Computing"
+    },
+    {
+      "fractal_packet_shape": "torch.Size([1, 4])",
+      "qlm_output_shape": "torch.Size([1, 512])",
+      "brain_output_shape": "torch.Size([1, 8])",
+      "brain_output_norm": 0.5975330471992493,
+      "text": "Fractal Brain"
+    },
+    {
+      "fractal_packet_shape": "torch.Size([1, 4])",
+      "qlm_output_shape": "torch.Size([1, 512])",
+      "brain_output_shape": "torch.Size([1, 8])",
+      "brain_output_norm": 0.5970336198806763,
+      "text": "Artificial Intelligence"
+    },
+    {
+      "fractal_packet_shape": "torch.Size([1, 4])",
+      "qlm_output_shape": "torch.Size([1, 512])",
+      "brain_output_shape": "torch.Size([1, 8])",
+      "brain_output_norm": 0.5973830223083496,
+      "text": "Neural Networks"
+    }
+  ],
+  "status": "SUCCESS"
+}

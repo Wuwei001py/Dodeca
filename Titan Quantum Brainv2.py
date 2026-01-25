@@ -153,10 +153,78 @@ def physics_logger(input_vec, routing_weights, coords):
     print(f"OUTPUT:        ΔS (Entropy Change) Processed.")
     print("--------------------------------")
 
+# --- 5. TRAINING UTILITIES ---
+class TitanTrainer:
+    """
+    Trainer class for the Titan Quantum Brain with gradient support
+    """
+    def __init__(self, model, learning_rate=0.001):
+        self.model = model
+        self.optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
+        self.loss_fn = nn.MSELoss()
+        self.loss_history = []
+    
+    def train_step(self, input_data, target_data):
+        """
+        Single training step with gradient computation
+        """
+        # Forward pass
+        output = self.model(input_data)
+        
+        # Compute loss
+        loss = self.loss_fn(output, target_data)
+        
+        # Backward pass (compute gradients)
+        self.optimizer.zero_grad()
+        loss.backward()
+        
+        # Gradient clipping (prevent explosion)
+        torch.nn.utils.clip_grad_norm_(self.model.parameters(), max_norm=1.0)
+        
+        # Update parameters
+        self.optimizer.step()
+        
+        # Record loss
+        self.loss_history.append(loss.item())
+        
+        return loss.item(), output
+    
+    def eval_step(self, input_data, target_data):
+        """
+        Evaluation step (no gradients)
+        """
+        with torch.no_grad():
+            output = self.model(input_data)
+            loss = self.loss_fn(output, target_data)
+        return loss.item(), output
+    
+    def get_gradients(self):
+        """
+        Print gradient statistics
+        """
+        print("\n[GRADIENT ANALYSIS]")
+        total_norm = 0.0
+        param_count = 0
+        for name, param in self.model.named_parameters():
+            if param.grad is not None:
+                param_norm = param.grad.data.norm(2)
+                total_norm += param_norm.item() ** 2
+                param_count += 1
+                print(f"  {name:40s}: grad_norm = {param_norm.item():.6f}")
+        
+        total_norm = total_norm ** 0.5
+        print(f"\n  Total gradient norm: {total_norm:.6f}")
+        print(f"  Parameters with gradients: {param_count}")
+
 # --- EXECUTION ---
 if __name__ == "__main__":
     # Initialize the Titan
     titan = TitanMengerBrain()
+    
+    # ===== INFERENCE EXAMPLE =====
+    print("\n" + "="*60)
+    print("[INFERENCE MODE]")
+    print("="*60)
     
     # Simulate a Data Stream (Batch of 1, 8 Channels)
     # [RGB, IR, UV, Normals...]
@@ -170,3 +238,67 @@ if __name__ == "__main__":
     
     # Generate the Physics Report
     physics_logger(data_packet, weights, titan.node_coords)
+    
+    # ===== TRAINING EXAMPLE =====
+    print("\n" + "="*60)
+    print("[TRAINING MODE WITH GRADIENTS]")
+    print("="*60)
+    
+    # Create trainer
+    trainer = TitanTrainer(titan, learning_rate=0.001)
+    
+    # Simulate training data
+    print("\n[Training] Processing synthetic data batches...")
+    num_epochs = 3
+    batch_size = 4
+    
+    for epoch in range(num_epochs):
+        epoch_loss = 0.0
+        num_batches = 5
+        
+        for batch_idx in range(num_batches):
+            # Generate synthetic training data
+            input_batch = torch.randn(batch_size, INPUT_DIM)
+            # Target: simple transformation (could be anything)
+            target_batch = input_batch * 0.5 + torch.randn_like(input_batch) * 0.1
+            
+            # Training step
+            loss, pred = trainer.train_step(input_batch, target_batch)
+            epoch_loss += loss
+        
+        avg_loss = epoch_loss / num_batches
+        print(f"\nEpoch {epoch+1}/{num_epochs} - Loss: {avg_loss:.6f}")
+    
+    # Show gradient information
+    trainer.get_gradients()
+    
+    # ===== INFERENCE WITH GRADIENT COMPUTATION =====
+    print("\n" + "="*60)
+    print("[INFERENCE WITH GRADIENT TRACKING]")
+    print("="*60)
+    
+    # Create new data with gradient tracking
+    test_input = torch.randn(1, INPUT_DIM, requires_grad=True)
+    test_target = torch.randn(1, INPUT_DIM)
+    
+    # Forward pass
+    test_output = titan(test_input)
+    loss = nn.MSELoss()(test_output, test_target)
+    
+    # Compute gradients w.r.t. input
+    loss.backward()
+    
+    print(f"\nTest Input Loss: {loss.item():.6f}")
+    print(f"Input Gradient Norm: {test_input.grad.norm().item():.6f}")
+    print(f"Input Gradient Shape: {test_input.grad.shape}")
+    
+    # ===== SUMMARY =====
+    print("\n" + "="*60)
+    print("[GRADIENT SUPPORT SUMMARY]")
+    print("="*60)
+    print("\n✓ Model structure supports gradients")
+    print("✓ Backpropagation enabled")
+    print(f"✓ Total trainable parameters: {sum(p.numel() for p in titan.parameters())}")
+    print(f"✓ Parameters with gradients: {sum(1 for p in titan.parameters() if p.requires_grad)}")
+    print("\nGradient-based training is now available!")
+    print("Use TitanTrainer class for training workflows")

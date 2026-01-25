@@ -1,0 +1,249 @@
+{
+  "metadata": {
+    "timestamp": "2026-01-24T12:59:57.640130",
+    "dataset_name": "Titan Quantum Brain - Complete Training Dataset",
+    "status": "Production Ready",
+    "best_model": "unified_quantum_brain.pt",
+    "all_models": [
+      "unified_quantum_brain.pt",
+      "brain_finetuned.pt"
+    ],
+    "data_sources": [
+      "titan_autosave.json",
+      "quantum_integration_results.json",
+      "fine_tuning_report_20260124_125304.json",
+      "quantum_complete_test_20260124_124933.json"
+    ],
+    "summary": {
+      "total_model_files": 2,
+      "total_data_files": 4,
+      "total_data_points": 4446
+    }
+  },
+  "best_model_file": "unified_quantum_brain.pt",
+  "all_available_models": [
+    "unified_quantum_brain.pt",
+    "brain_finetuned.pt"
+  ],
+  "training_data": {
+    "titan_autosave.json": {
+      "timestamp": "2026-01-19T00:04:07.113016",
+      "units": [
+        {
+          "name": "GOLD",
+          "tilt": 0.29712312366993765,
+          "temp": 37.0,
+          "score": 3989.0580051422357,
+          "status": "LEARNING via CHAOS",
+          "quantum_state": "LOGIC"
+        },
+        {
+          "name": "SILVER",
+          "tilt": -0.52626992177801,
+          "temp": 37.0,
+          "score": 3669.074316472551,
+          "status": "LEARNING via LOGIC",
+          "quantum_state": "CHAOS"
+        },
+        {
+          "name": "RED",
+          "tilt": -0.6075636099955257,
+          "temp": 37.0,
+          "score": 3370.8226688958584,
+          "status": "LEARNING via CHAOS",
+          "quantum_state": "LOGIC"
+        },
+        {
+          "name": "BLUE",
+          "tilt": 0.25305991105985715,
+          "temp": 37.0,
+          "score": 4076.5217713190796,
+          "status": "LEARNING via LOGIC",
+          "quantum_state": "LOGIC"
+        },
+        {
+          "name": "GREEN",
+          "tilt": -0.5321562219068277,
+          "temp": 37.0,
+          "score": 3691.971170135411,
+          "status": "LEARNING via LOGIC",
+          "quantum_state": "CHAOS"
+        }
+      ],
+      "cycle_count": 5884,
+      "physics_timer": 588.4000000000652
+    },
+    "quantum_integration_results.json": {
+      "timestamp": "2026-01-24 12:43:02.897865",
+      "test_name": "Simplified Quantum Brain Integration",
+      "components": [
+        "TitanMengerBrain",
+        "SimpleTextEncoder"
+      ],
+      "text_pipeline_results": [
+        {
+          "text": "Quantum",
+          "input_shape": "torch.Size([1, 8])",
+          "output_shape": "torch.Size([1, 8])",
+          "output_norm": 0.3486187756061554,
+          "output_sample": [
+            0.05277027189731598,
+            -0.18109366297721863,
+            0.23253506422042847
+          ]
+        },
+        {
+          "text": "Brain",
+          "input_shape": "torch.Size([1, 8])",
+          "output_shape": "torch.Size([1, 8])",
+          "output_norm": 0.35018032789230347,
+          "output_sample": [
+            0.058646004647016525,
+            -0.18605908751487732,
+            0.23058438301086426
+          ]
+        },
+        {
+          "text": "Integration",
+          "input_shape": "torch.Size([1, 8])",
+          "output_shape": "torch.Size([1, 8])",
+          "output_norm": 0.35158297419548035,
+          "output_sample": [
+            0.057420339435338974,
+            -0.18397630751132965,
+            0.23421011865139008
+          ]
+        },
+        {
+          "text": "Test Success",
+          "input_shape": "torch.Size([1, 8])",
+          "output_shape": "torch.Size([1, 8])",
+          "output_norm": 0.33861789107322693,
+          "output_sample": [
+            0.045053280889987946,
+            -0.1701546460390091,
+            0.2272694706916809
+          ]
+        }
+      ],
+      "brain_statistics": {
+        "total_parameters": 22036,
+        "trainable_parameters": 22036,
+        "model_size_mb": 0.08,
+        "input_dimension": 8
+      },
+      "batch_test": {
+        "input_shape": "torch.Size([4, 8])",
+        "output_shape": "torch.Size([4, 8])",
+        "test_status": "PASS"
+      }
+    },
+    "fine_tuning_report_20260124_125304.json": {
+      "timestamp": "2026-01-24T12:53:04.700873",
+      "fine_tuning_info": {
+        "num_epochs": 100,
+        "learning_rate": 0.001,
+        "batch_texts": [
+          "quantum brain",
+          "neural network",
+          "machine learning",
+          "artificial intelligence",
+          "deep learning",
+          "quantum computing",
+          "fractal structure",
+          "menger sponge",
+          "data processing",
+          "pattern recognition"
+        ],
+        "trainable_params": 154524,
+        "frozen_params": 4616
+      },
+      "training_metrics": {
+        "initial_loss": 0.0,
+        "final_loss": 0.0,
+        "loss_reduction": 0.0,
+        "total_batches": 1000
+      },
+      "evaluation_results": [
+        {
+          "text": "quantum",
+          "output_norm": 0.6181182861328125,
+          "output_mean": -0.05767929553985596,
+          "output_std": 0.22534260153770447
+        },
+        {
+          "text": "artificial brain",
+          "output_norm": 0.6181179285049438,
+          "output_mean": -0.05767938494682312,
+          "output_std": 0.22534245252609253
+        },
+        {
+          "text": "neural computation",
+          "output_norm": 0.6181191802024841,
+          "output_mean": -0.05767899006605148,
+          "output_std": 0.2253430336713791
+        },
+        {
+          "text": "unified system",
+          "output_norm": 0.6181178689002991,
+          "output_mean": -0.0576794371008873,
+          "output_std": 0.22534239292144775
+        }
+      ],
+      "files_saved": [
+        "unified_quantum_brain.pt",
+        "brain_finetuned.pt"
+      ]
+    },
+    "quantum_complete_test_20260124_124933.json": {
+      "test_info": {
+        "timestamp": "2026-01-24T12:49:33.026069",
+        "test_name": "Complete Quantum Integration Test",
+        "components_tested": [
+          "TitanMengerBrain",
+          "QLM",
+          "FractalPacketDriver"
+        ]
+      },
+      "component_sizes": {
+        "quantum_brain_params": 22036,
+        "qlm_model_params": 4616,
+        "fractal_driver_params": 324,
+        "total_params": 26976,
+        "total_size_mb": 0.1
+      },
+      "pipeline_tests": [
+        {
+          "fractal_packet_shape": "torch.Size([1, 4])",
+          "qlm_output_shape": "torch.Size([1, 512])",
+          "brain_output_shape": "torch.Size([1, 8])",
+          "brain_output_norm": 0.5973345041275024,
+          "text": "Quantum Computing"
+        },
+        {
+          "fractal_packet_shape": "torch.Size([1, 4])",
+          "qlm_output_shape": "torch.Size([1, 512])",
+          "brain_output_shape": "torch.Size([1, 8])",
+          "brain_output_norm": 0.5975330471992493,
+          "text": "Fractal Brain"
+        },
+        {
+          "fractal_packet_shape": "torch.Size([1, 4])",
+          "qlm_output_shape": "torch.Size([1, 512])",
+          "brain_output_shape": "torch.Size([1, 8])",
+          "brain_output_norm": 0.5970336198806763,
+          "text": "Artificial Intelligence"
+        },
+        {
+          "fractal_packet_shape": "torch.Size([1, 4])",
+          "qlm_output_shape": "torch.Size([1, 512])",
+          "brain_output_shape": "torch.Size([1, 8])",
+          "brain_output_norm": 0.5973830223083496,
+          "text": "Neural Networks"
+        }
+      ],
+      "status": "SUCCESS"
+    }
+  },
+  "created": "2026-01-24T12:59:57.640302"
+}

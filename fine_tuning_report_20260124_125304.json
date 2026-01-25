@@ -1,0 +1,57 @@
+{
+  "timestamp": "2026-01-24T12:53:04.700873",
+  "fine_tuning_info": {
+    "num_epochs": 100,
+    "learning_rate": 0.001,
+    "batch_texts": [
+      "quantum brain",
+      "neural network",
+      "machine learning",
+      "artificial intelligence",
+      "deep learning",
+      "quantum computing",
+      "fractal structure",
+      "menger sponge",
+      "data processing",
+      "pattern recognition"
+    ],
+    "trainable_params": 154524,
+    "frozen_params": 4616
+  },
+  "training_metrics": {
+    "initial_loss": 0.0,
+    "final_loss": 0.0,
+    "loss_reduction": 0.0,
+    "total_batches": 1000
+  },
+  "evaluation_results": [
+    {
+      "text": "quantum",
+      "output_norm": 0.6181182861328125,
+      "output_mean": -0.05767929553985596,
+      "output_std": 0.22534260153770447
+    },
+    {
+      "text": "artificial brain",
+      "output_norm": 0.6181179285049438,
+      "output_mean": -0.05767938494682312,
+      "output_std": 0.22534245252609253
+    },
+    {
+      "text": "neural computation",
+      "output_norm": 0.6181191802024841,
+      "output_mean": -0.05767899006605148,
+      "output_std": 0.2253430336713791
+    },
+    {
+      "text": "unified system",
+      "output_norm": 0.6181178689002991,
+      "output_mean": -0.0576794371008873,
+      "output_std": 0.22534239292144775
+    }
+  ],
+  "files_saved": [
+    "unified_quantum_brain.pt",
+    "brain_finetuned.pt"
+  ]
+}
